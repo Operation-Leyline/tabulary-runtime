@@ -1,0 +1,33 @@
+[package]
+name = "tabulary-runtime"
+description = "Bounded DynamoDB execution, retry, paging, and batching"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+crucible = ["dep:async-trait", "dep:crucible-server-runtime-rust", "dep:thiserror"]
+
+[dependencies]
+async-trait = { version = "0.1", optional = true }
+aws-sdk-dynamodb.workspace = true
+crucible-server-runtime-rust = { git = "https://github.com/Operation-Leyline/crucible", rev = "65c5ae9ab0fac0a9cc963071f776d3d9da1e63d7", default-features = false, features = ["idempotency"], optional = true }
+tabulary = { git = "https://github.com/Operation-Leyline/tabulary", rev = "c554b5b16d07aeeb117cf0a3917233a9296507ee", default-features = false }
+thiserror = { version = "2", optional = true }
+tokio = { workspace = true, features = ["time"] }
+uuid.workspace = true
+
+[dev-dependencies]
+aws-smithy-types = "1"
+axum = "0.8"
+tabulary-test = { path = "../tabulary-test" }
+serde_json = "1"
+tabulary = { git = "https://github.com/Operation-Leyline/tabulary", rev = "c554b5b16d07aeeb117cf0a3917233a9296507ee", features = ["derive"] }
+tokio = { workspace = true, features = ["macros", "rt", "net", "test-util"] }
+
+[lints]
+workspace = true

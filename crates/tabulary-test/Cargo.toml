@@ -1,0 +1,21 @@
+[package]
+name = "tabulary-test"
+description = "Test-only in-process dynoxide and DynamoDB fault injection"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+aws-sdk-dynamodb = { workspace = true, features = ["default-https-client", "rt-tokio"] }
+axum = "0.8"
+dynoxide-rs = { git = "https://github.com/Operation-Leyline/dynoxide", rev = "179e591fac34e362f0fbe40cbacc03f43f162a46", version = "=3.3.0", default-features = false, features = ["native-sqlite", "http-server"] }
+reqwest = { version = "0.13", default-features = false }
+serde_json = "1"
+tokio = { workspace = true, features = ["rt", "net", "time"] }
+uuid.workspace = true
+
+[lints]
+workspace = true
