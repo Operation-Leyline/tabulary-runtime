@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,6 +12,10 @@ env:
   RUSTUP_TOOLCHAIN: 1.97.1
   RUST_MIN_STACK: '8388608'
   CARGO_BUILD_JOBS: '4'
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   rust:
